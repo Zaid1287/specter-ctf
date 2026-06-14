@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Specter{% endblock %} :: SecretDrop</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">&#9670; Specter</a>
+    <div class="navlinks">
+      {% if user %}
+        <span class="who">{{ user.sub }}</span>
+        {% if user.role == 'admin' %}<a href="/admin">Admin</a>{% endif %}
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+      {% else %}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="page">
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer><span>Specter &mdash; SecretDrop Platform &copy; 2025</span></footer>
+</body>
+</html>

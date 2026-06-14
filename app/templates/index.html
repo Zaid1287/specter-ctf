@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1 class="glitch" data-text="SecretDrop">SecretDrop</h1>
+  <p class="sub">Anonymous. Encrypted. Untraceable.</p>
+  <p class="desc">Drop classified documents to verified recipients without leaving a trace.
+  End-to-end encrypted. Zero logs. Zero metadata.</p>
+  <div class="cta">
+    <a class="btn" href="/register">Create Drop Account</a>
+    <a class="btn outline" href="/login">Sign In</a>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feat">
+    <div class="feat-icon">&#128274;</div>
+    <h3>Zero-Knowledge</h3>
+    <p>We never see your documents. AES-256 encryption happens client-side before upload.</p>
+  </div>
+  <div class="feat">
+    <div class="feat-icon">&#128375;</div>
+    <h3>Burn After Read</h3>
+    <p>Set time-to-live on any drop. Files are permanently destroyed after first access.</p>
+  </div>
+  <div class="feat">
+    <div class="feat-icon">&#127759;</div>
+    <h3>Tor Compatible</h3>
+    <p>Accessible via our .onion address. Route through Tor for maximum anonymity.</p>
+  </div>
+</div>
+{% endblock %}

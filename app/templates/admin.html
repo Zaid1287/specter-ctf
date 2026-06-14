@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="dash">
+  <h2>&#9888; Admin Console</h2>
+  <p class="muted">Signed in as <b>{{ user.sub }}</b></p>
+
+  <div class="panel">
+    <h3>Announcement Template Preview</h3>
+    <p class="muted">
+      Render a Jinja2 template for the platform-wide announcement banner.
+      Supports dynamic expressions — use <code>{{'{{'}} … {{'}}'}}</code> syntax.
+    </p>
+
+    <form method="post" action="/admin/template">
+      <label>Template Source</label>
+      <textarea name="template" rows="6" placeholder="Hello {{'{{'}} username }}, welcome to Specter.">{{ request.form.get('template', '') }}</textarea>
+      <button type="submit">Preview</button>
+    </form>
+
+    {% if error %}
+      <div class="err-box">&#10005; {{ error }}</div>
+    {% endif %}
+
+    {% if output is not none %}
+      <div class="out-box">
+        <h4>Rendered Output</h4>
+        <pre>{{ output }}</pre>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <h3>Platform Stats</h3>
+    <ul>
+      <li>Active users: 1,247</li>
+      <li>Total drops today: 88</li>
+      <li>Storage used: 4.2 GB / 10 GB</li>
+      <li>Tor connections: 312</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

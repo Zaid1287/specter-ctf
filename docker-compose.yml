@@ -1,0 +1,10 @@
+services:
+  specter:
+    build: .
+    image: specter-ctf:latest
+    ports:
+      - "8081:5000"
+    environment:
+      FLAG:       ${FLAG:?set FLAG,       e.g.  FLAG='HTB{...}' JWT_SECRET='...' docker compose up}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET, e.g.  FLAG='HTB{...}' JWT_SECRET='ph4nt4sm!S3cr3t@2025' docker compose up}
+    restart: unless-stopped

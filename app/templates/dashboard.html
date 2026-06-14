@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="dash">
+  <h2>Your Drop Vault</h2>
+  <p class="muted">Signed in as <b>{{ user.sub }}</b> &middot; role: <b>{{ user.role }}</b></p>
+
+  <div class="panel">
+    <h3>Active Drops</h3>
+    <p class="empty">No active drops. Create one to share documents anonymously.</p>
+  </div>
+
+  <div class="panel">
+    <h3>New Drop</h3>
+    <form>
+      <label>Recipient Token</label>
+      <input type="text" placeholder="Paste recipient one-time token" disabled>
+      <label>Document</label>
+      <input type="file" disabled>
+      <label>Burn Timer</label>
+      <select disabled>
+        <option>1 hour</option>
+        <option>24 hours</option>
+        <option>7 days</option>
+      </select>
+      <button type="button" disabled title="Feature under maintenance">Encrypt &amp; Drop</button>
+    </form>
+    <p class="muted" style="margin-top:10px">Drop creation is temporarily disabled for maintenance.</p>
+  </div>
+</div>
+{% endblock %}
